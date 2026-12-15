@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src http://127.0.0.1:8765; script-src 'self'; style-src 'self' 'unsafe-inline';">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interview Copilot</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Interview Copilot</h1>
+      <p>Live interview practice • microphone capture is user-controlled</p>
+    </div>
+    <span id="status" class="status">Stopped</span>
+  </header>
+
+  <section class="controls">
+    <label>AI provider
+      <select id="provider">
+        <option value="openai">ChatGPT / OpenAI</option>
+        <option value="grok">Grok / xAI</option>
+      </select>
+    </label>
+    <label>Answer style
+      <select id="style">
+        <option value="natural">Natural</option>
+        <option value="concise">Concise (30–60 sec)</option>
+        <option value="technical">Deep technical</option>
+      </select>
+    </label>
+    <button id="start">Start listening</button>
+    <button id="stop" disabled>Stop</button>
+  </section>
+
+  <div class="notice">
+    Use only for mock interviews or when AI assistance is permitted. This app captures your microphone
+    after you start it; it does not capture system audio or conceal its use from screen sharing.
+  </div>
+
+  <main>
+    <section class="panel">
+      <h2>Heard</h2>
+      <div id="transcript" class="content muted">Your transcribed speech will appear here.</div>
+    </section>
+    <section class="panel answer-panel">
+      <h2>Suggested answer</h2>
+      <div id="answer" class="content muted">The AI-generated answer will appear here.</div>
+    </section>
+  </main>
+  <footer id="message">Backend expected at http://127.0.0.1:8765</footer>
+  <script src="renderer.js"></script>
+</body>
+</html>
